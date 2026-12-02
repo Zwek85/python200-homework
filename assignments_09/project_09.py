@@ -101,12 +101,6 @@ def load(supabase, records):
 # rows with the same values instead of adding duplicates, so running it
 # many times gives the same result as running it once.
 
-if __name__ == "__main__":
-    raw_data = extract()
-    records = transform(raw_data)
-    client = get_client()
-    load(client, records)
-
 # --- Step 4: Verify ---
 
 def verify(supabase):
@@ -148,3 +142,10 @@ def verify(supabase):
         .execute()
     )
     print("Row for 2023-07-04 (or nearest):", target.data[0])
+
+if __name__ == "__main__":
+    raw_data = extract()
+    records = transform(raw_data)
+    client = get_client()
+    load(client, records)
+    verify(client)
