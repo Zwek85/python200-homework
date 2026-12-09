@@ -8,7 +8,10 @@ ORDER BY r.date;
 -- Result BEFORE running transform_10.py:
 -- rows returned: 366
 -- first date: 2023-01-01
--- last date:  2023-04-10
+-- last date: 2026-12-01
+-- (The last date is the test row I inserted in the Week 9 warmup. The
+-- SQL Editor only displays the first 100 rows, so I confirmed the last
+-- date with MAX(date) on weather_raw.)
 
 -- Result AFTER running transform_10.py:
 -- rows returned: 0
@@ -33,6 +36,6 @@ GROUP BY good_for_running;
 -- dates that still need processing, and once they are processed they no
 -- longer show up, so re-running does no repeat work.
 
-    -- Question 2: Does the result of Query 2 match the good-day count my
-    -- Python code printed in Step 5?
-    -- Yes, both numbers are 157.
+-- Question 2: Does the result of Query 2 match the good-day count my
+-- Python code printed in Step 5?
+-- Yes, both numbers are 157.
