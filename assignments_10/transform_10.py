@@ -102,13 +102,10 @@ def make_user_message(row, good_for_running, confidence):
 
 def get_openai_client():
     load_dotenv()
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
-        raise EnvironmentError("Missing GROQ_API_KEY in .env")
-    return OpenAI(
-        api_key=api_key,
-        base_url="https://api.groq.com/openai/v1",
-    )
+        raise EnvironmentError("Missing OPENAI_API_KEY in .env")
+    return OpenAI(api_key=api_key)
 
 def add_llm_summaries(records, enrichment_records, openai_client):
     """Add an llm_summary field to each enrichment record."""
@@ -126,7 +123,7 @@ def add_llm_summaries(records, enrichment_records, openai_client):
 
         try:
             response = openai_client.chat.completions.create(
-                model="openai/gpt-oss-20b",
+                model="gpt-4o-mini",
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": make_user_message(row, good, confidence)},
