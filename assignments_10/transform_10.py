@@ -192,6 +192,33 @@ def verify(supabase):
     for row in sample.data:
         print(row)
 
+    # Evaluating the LLM summaries:
+    #
+    # A good one: 2023-01-05, "With temperatures from 6 °C to 15 °C, no
+    # precipitation, and winds under 20 km/h, it's an excellent day for a
+    # run." This is accurate. It uses the real temperature, rain, and wind
+    # values, and it agrees with the model's "good" prediction (confidence
+    # 0.86).
+    #
+    # A weaker one: 2023-01-15, "Skip your run today — the high of 10.6 °C,
+    # sub-freezing lows, and 12.6 km/h wind make it too cold and breezy,
+    # and the model says it's not ideal." This one seems off for two
+    # reasons. First, it sounds very sure, but the model was close to a
+    # coin flip on this day: the stored probability of a good day is
+    # 0.43, so the "skip" label was a narrow call. Second, it describes
+    # the weather in stronger terms than the numbers support. A high of
+    # 10.6 °C is cool but not extreme, and 12.6 km/h is a light wind, so
+    # "too cold and breezy" is an overstatement.
+    #
+    # Likely causes: my prompt tells the LLM to be direct and does not
+    # ask it to mention uncertainty, so it turns a borderline prediction
+    # into a confident instruction. The LLM also has to justify the label
+    # it was given, so when the weather is mixed it leans on the
+    # coldest-sounding feature (the freezing low) and exaggerates the
+    # others to fit. Another possible cause is that the classifier was
+    # trained on Portland weather, so a borderline Atlanta day like this
+    # one may be labeled differently than it would be in Portland.
+
     # 3. Number of days classified as good for running
     good_response = (
         supabase.table("weather_enriched")
