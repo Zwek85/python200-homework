@@ -1,3 +1,5 @@
+#video: https://www.youtube.com/watch?v=gz4KUMookvo&t=24s
+
 import os
 import requests
 from dotenv import load_dotenv
@@ -60,10 +62,7 @@ def transform(rows):
     classifier = WeatherClassifier(MODEL_PATH)
     predictions = classifier.predict(todo)   # one batch call, same order as todo
 
-    llm = OpenAI(
-        api_key=os.environ["GROQ_API_KEY"],
-        base_url="https://api.groq.com/openai/v1",
-    )
+    llm = OpenAI()   # reads OPENAI_API_KEY from the environment
 
     enriched = []
     for i, (row, pred) in enumerate(zip(todo, predictions), 1):
@@ -76,7 +75,7 @@ def transform(rows):
         )
         try:
             resp = llm.chat.completions.create(
-                model="llama-3.3-70b-versatile",   # use whatever you used in Week 10
+                model="gpt-4o-mini",,  
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=60,
             )
