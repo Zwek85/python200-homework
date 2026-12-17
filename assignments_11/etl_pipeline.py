@@ -75,7 +75,7 @@ def transform(rows):
         )
         try:
             resp = llm.chat.completions.create(
-                model="gpt-4o-mini",,  
+                model="gpt-4o-mini",  
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=60,
             )
